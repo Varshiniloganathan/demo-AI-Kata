@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: compliance-checker
+  datasource:
+    url: jdbc:sqlite:compliance.db
+    driver-class-name: org.sqlite.JDBC
+    hikari:
+      maximum-pool-size: 1
+  jpa:
+    database-platform: org.hibernate.community.dialect.SQLiteDialect
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+server:
+  port: 8080
+
+app:
+  policies:
+    csv-path: classpath:sample_policies.csv
+  cors:
+    allowed-origins: http://localhost:5173
